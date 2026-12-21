@@ -23,7 +23,7 @@ export default function GlowButton({
   variant = 'primary',
   icon: Icon = ArrowUpRight,
   soonText = 'Soon',
-  external = true,
+  external = false,
   className = '',
 }) {
   const base = `shine group relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-full px-6 py-3 text-sm tracking-wide transition-colors duration-300 ${variants[variant]} ${className}`

@@ -1,4 +1,4 @@
-import { useRef } from 'react'
+import { useRef, useState } from 'react'
 import { motion } from 'framer-motion'
 import { CodeXml, Globe2, Sparkles } from 'lucide-react'
 import { projects } from '../../data/portfolio'
@@ -8,13 +8,29 @@ import SectionHeading from '../ui/SectionHeading'
 import ProjectMockup from '../ui/ProjectMockup'
 import GlowButton from '../ui/GlowButton'
 
+function ProjectPreview({ project }) {
+  const [failed, setFailed] = useState(false)
+
+  if (project.image && !failed) {
+    return (
+      <img
+        src={project.image}
+        alt={`${project.title} preview`}
+        loading="lazy"
+        onError={() => setFailed(true)}
+        className="h-full w-full object-cover object-top"
+      />
+    )
+  }
+
+  return <ProjectMockup variant={project.mockup} accent={project.accent} />
+}
+
 function PreviewLink({ href, label, className, children }) {
   if (!href) return <div className={className}>{children}</div>
   return (
     <a
       href={href}
-      target="_blank"
-      rel="noopener noreferrer"
       aria-label={label}
       className={`${className} cursor-pointer`}
     >
@@ -61,7 +77,7 @@ export default function Projects() {
                 className="relative block overflow-hidden rounded-xl"
               >
                 <div className="transition-transform duration-700 ease-out group-hover:scale-[1.03]">
-                  <ProjectMockup variant={project.mockup} accent={project.accent} />
+                  <ProjectPreview project={project} />
                 </div>
                 <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/60 via-transparent to-transparent opacity-60" />
                 <div className="absolute left-3 top-3 flex items-center gap-2">
@@ -84,7 +100,7 @@ export default function Projects() {
                 <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-lime">{project.tagline}</p>
                 <h3 className="mt-2 font-display text-xl font-semibold text-white transition-colors group-hover:text-lime sm:text-2xl">
                   {project.demo ? (
-                    <a href={project.demo} target="_blank" rel="noopener noreferrer" className="hover:text-lime">
+                    <a href={project.demo} className="hover:text-lime">
                       {project.title}
                     </a>
                   ) : (

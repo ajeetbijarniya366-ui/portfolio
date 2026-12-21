@@ -10,7 +10,7 @@ import ProjectMockup from '../ui/ProjectMockup'
 function Component({ href, className, children }) {
   if (!href) return <div className={className}>{children}</div>
   return (
-    <a href={href} target="_blank" rel="noopener noreferrer" aria-label="Visit Bynora website" className={`${className} cursor-pointer`}>
+    <a href={href} aria-label="Visit Bynora website" className={`${className} cursor-pointer`}>
       {children}
     </a>
   )
