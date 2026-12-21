@@ -7,6 +7,15 @@ import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion'
 import GlowButton from '../ui/GlowButton'
 import ProjectMockup from '../ui/ProjectMockup'
 
+function Component({ href, className, children }) {
+  if (!href) return <div className={className}>{children}</div>
+  return (
+    <a href={href} target="_blank" rel="noopener noreferrer" aria-label="Visit Bynora website" className={`${className} cursor-pointer`}>
+      {children}
+    </a>
+  )
+}
+
 export default function Bynora() {
   const ref = useRef(null)
   const reduced = usePrefersReducedMotion()
@@ -74,9 +83,12 @@ export default function Bynora() {
               className="relative mx-auto w-full max-w-lg"
             >
               <div className="absolute -inset-6 rounded-[30px] bg-lime/[0.06] blur-3xl" aria-hidden="true" />
-              <div className="relative rounded-2xl border border-white/10 bg-[#0a0c0f] p-3 shadow-2xl">
+              <Component
+                href={bynora.website}
+                className="relative block rounded-2xl border border-white/10 bg-[#0a0c0f] p-3 shadow-2xl"
+              >
                 <ProjectMockup variant="bynora" accent="#B6FF5C" />
-              </div>
+              </Component>
               <div className="absolute -bottom-5 -left-3 flex items-center gap-2 rounded-xl border border-lime/25 bg-ink/95 px-4 py-2.5 font-mono text-[10px] uppercase tracking-wider text-lime shadow-glow backdrop-blur-md sm:-left-8">
                 <Sparkles size={13} /> Ideas → Impact
               </div>

@@ -8,6 +8,21 @@ import SectionHeading from '../ui/SectionHeading'
 import ProjectMockup from '../ui/ProjectMockup'
 import GlowButton from '../ui/GlowButton'
 
+function PreviewLink({ href, label, className, children }) {
+  if (!href) return <div className={className}>{children}</div>
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={label}
+      className={`${className} cursor-pointer`}
+    >
+      {children}
+    </a>
+  )
+}
+
 export default function Projects() {
   const ref = useRef(null)
   const reduced = usePrefersReducedMotion()
@@ -40,7 +55,11 @@ export default function Projects() {
               whileHover={reduced ? {} : { y: -8 }}
               className="card-base group flex flex-col p-4 transition-colors duration-500 hover:border-lime/[0.35] hover:shadow-glow sm:p-5"
             >
-              <div className="relative overflow-hidden rounded-xl">
+              <PreviewLink
+                href={project.demo}
+                label={`Open ${project.title} live demo`}
+                className="relative block overflow-hidden rounded-xl"
+              >
                 <div className="transition-transform duration-700 ease-out group-hover:scale-[1.03]">
                   <ProjectMockup variant={project.mockup} accent={project.accent} />
                 </div>
@@ -59,12 +78,18 @@ export default function Projects() {
                   className="pointer-events-none absolute -inset-x-10 -top-16 h-24 rotate-12 bg-white/[0.07] blur-xl transition-transform duration-700 group-hover:translate-y-64"
                   aria-hidden="true"
                 />
-              </div>
+              </PreviewLink>
 
               <div className="flex flex-1 flex-col px-1 pb-1 pt-5">
                 <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-lime">{project.tagline}</p>
                 <h3 className="mt-2 font-display text-xl font-semibold text-white transition-colors group-hover:text-lime sm:text-2xl">
-                  {project.title}
+                  {project.demo ? (
+                    <a href={project.demo} target="_blank" rel="noopener noreferrer" className="hover:text-lime">
+                      {project.title}
+                    </a>
+                  ) : (
+                    project.title
+                  )}
                 </h3>
                 <p className="mt-3 text-sm leading-relaxed text-muted">{project.description}</p>
 
