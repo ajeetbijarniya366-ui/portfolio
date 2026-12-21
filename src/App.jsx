@@ -7,7 +7,9 @@ import NotFound from './pages/NotFound'
 import { usePrefersReducedMotion } from './hooks/usePrefersReducedMotion'
 import { scrollToId } from './utils/scroll'
 
-function Preloader({ done, reduced }) {
+function Preloader({ done, reduced, hidden }) {
+  if (hidden) return null
+
   return (
     <AnimatePresence>
       {!done && (
@@ -15,7 +17,7 @@ function Preloader({ done, reduced }) {
           initial={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: reduced ? 0 : 0.55 }}
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-ink"
+          className="pointer-events-none fixed inset-0 z-[100] flex items-center justify-center bg-ink"
         >
           <div className="text-center">
             <motion.div
@@ -44,6 +46,7 @@ function Site() {
   const location = useLocation()
   const reduced = usePrefersReducedMotion()
   const [loaded, setLoaded] = useState(false)
+  const [forceHidden, setForceHidden] = useState(false)
 
   useEffect(() => {
     if (reduced) {
@@ -53,6 +56,12 @@ function Site() {
     const timer = setTimeout(() => setLoaded(true), 950)
     return () => clearTimeout(timer)
   }, [reduced])
+
+  // Hard fallback: even if the exit animation stalls, the overlay is removed.
+  useEffect(() => {
+    const timer = setTimeout(() => setForceHidden(true), 1800)
+    return () => clearTimeout(timer)
+  }, [])
 
   useEffect(() => {
     if (location.hash) {
@@ -64,7 +73,7 @@ function Site() {
 
   return (
     <>
-      <Preloader done={loaded} reduced={reduced} />
+      <Preloader done={loaded} reduced={reduced} hidden={forceHidden} />
       <Layout>
         <AnimatePresence mode="wait">
           <motion.div
