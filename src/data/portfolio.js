@@ -2,7 +2,7 @@
  * SINGLE SOURCE OF TRUTH
  * ----------------------
  * Empty strings = link/text abhi add nahi kiya gaya.
- * Jab aap links denge, bas yahan fill kar do — poori site automatically update ho jayegi.
+ * Jab aap links denge, bas yahan fill kar do â poori site automatically update ho jayegi.
  * Kabhi bhi kisi ko chala kar fake link mat dikhana; yahan khali rehne par
  * button "Soon" disabled state me dikhta hai (broken links nahi).
  */
@@ -13,7 +13,7 @@ export const profile = {
   role: 'Full Stack Web Developer',
   location: 'Jaipur, India',
   intro:
-    'I design and build fast, beautiful and reliable web products — from polished frontends to complete full stack applications.',
+    'I design and build fast, beautiful and reliable web products â from polished frontends to complete full stack applications.',
   // Email/Resume/social links: niche apni actual values daal dein.
   photoUrl: '', // optional: public/ me photo rakhein, e.g. '/ajeet.jpg'
   email: 'ajeetbijarniya366@gmail.com',
@@ -51,7 +51,7 @@ export const skills = [
 ]
 
 /**
- * Projects — Cineverse aur Bynora pehle (client + recruiter friendly order).
+ * Projects â Cineverse aur Bynora pehle (client + recruiter friendly order).
  * demo / github khali hain: buttons "Soon" dikhenge, fake links nahi.
  */
 export const projects = [
@@ -74,7 +74,7 @@ export const projects = [
     title: 'Bynora',
     tagline: 'Digital Solutions & Website Development Agency',
     description:
-      'The digital home of a creative agency — crafted to turn ideas into powerful digital experiences with a bold, contemporary visual language.',
+      'The digital home of a creative agency â crafted to turn ideas into powerful digital experiences with a bold, contemporary visual language.',
     tech: ['React', 'Tailwind CSS', 'Framer Motion', 'Vite'],
     mockup: 'bynora',
     accent: '#C4FF8A',
@@ -95,30 +95,6 @@ export const projects = [
     github: '',
   },
   {
-    id: 'attendance',
-    title: 'Employee Attendance Management System',
-    tagline: 'Modern Workforce Dashboard',
-    description:
-      'A structured dashboard for managing attendance records, teams and reports with clear data views and an efficient workflow.',
-    tech: ['React', 'Tailwind CSS', 'Node.js', 'MongoDB'],
-    mockup: 'dashboard',
-    accent: '#FFC98E',
-    demo: '',
-    github: '',
-  },
-  {
-    id: 'luxe-stitch',
-    title: 'Luxe Stitch Studio',
-    tagline: 'Ladies Tailoring & Designer Wear',
-    description:
-      'An elegant boutique website for a ladies tailoring studio — refined typography, warm tones and a graceful showcase of designer wear.',
-    tech: ['React', 'Tailwind CSS', 'Vite'],
-    mockup: 'boutique',
-    accent: '#F0C7D8',
-    demo: '',
-    github: '',
-  },
-  {
     id: 'crm',
     title: 'CRM System',
     tagline: 'Customer Relationship Management',
@@ -128,6 +104,18 @@ export const projects = [
     mockup: 'dashboard',
     accent: '#8EE6FF',
     demo: 'https://crm-system2.netlify.app/',
+    github: '',
+  },
+  {
+    id: 'luxe-stitch',
+    title: 'Luxe Stitch Studio',
+    tagline: 'Ladies Tailoring & Designer Wear',
+    description:
+      'An elegant boutique website for a ladies tailoring studio  refined typography, warm tones and a graceful showcase of designer wear.',
+    tech: ['React', 'Tailwind CSS', 'Vite'],
+    mockup: 'boutique',
+    accent: '#F0C7D8',
+    demo: '',
     github: '',
   },
   {
@@ -157,15 +145,15 @@ export const projects = [
     github: 'https://github.com/ajeetbijarniya366-ui/weather',
   },
   {
-    id: 'cabs',
-    title: 'Cabs Tour & Booking',
-    tagline: 'Travel Booking Platform',
+    id: 'srg-holidays',
+    title: 'SRG Holidays',
+    tagline: 'Premium Cabs & Tour Packages',
     description:
-      'A travel-focused booking experience for planning trips and reserving cabs with an easy flow.',
+      'A travel booking platform for premium cabs, airport transfers and curated tour packages across India with a clean, trust-focused experience.',
     tech: ['React', 'JavaScript', 'CSS'],
     mockup: 'travel',
     accent: '#FFC98E',
-    demo: 'https://cabs-tour-booking.vercel.app/',
+    demo: 'https://client-lyart-eight.vercel.app/',
     github: '',
   },
 ]
@@ -183,7 +171,7 @@ export const services = [
   },
   {
     title: 'Full Stack Development',
-    description: 'Complete products — frontend, backend, databases and APIs working together seamlessly.',
+    description: 'Complete products â frontend, backend, databases and APIs working together seamlessly.',
     icon: 'layers',
   },
   {
@@ -198,19 +186,19 @@ export const services = [
   },
   {
     title: 'Website Redesign',
-    description: 'A fresh, modern identity for existing websites — better design, speed and usability.',
+    description: 'A fresh, modern identity for existing websites â better design, speed and usability.',
     icon: 'refresh',
   },
 ]
 
 /**
- * Timeline — phase-based, no invented job titles, dates or client achievements.
+ * Timeline â phase-based, no invented job titles, dates or client achievements.
  */
 export const journey = [
   {
     phase: 'Phase 01',
     title: 'The Foundation',
-    description: 'Started with HTML, CSS and JavaScript — learning how the web actually works, one detail at a time.',
+    description: 'Started with HTML, CSS and JavaScript â learning how the web actually works, one detail at a time.',
   },
   {
     phase: 'Phase 02',
@@ -220,7 +208,7 @@ export const journey = [
   {
     phase: 'Phase 03',
     title: 'Going Full Stack',
-    description: 'Added Node.js, Express, MongoDB and REST APIs — building complete applications, not just screens.',
+    description: 'Added Node.js, Express, MongoDB and REST APIs â building complete applications, not just screens.',
   },
   {
     phase: 'Phase 04',
@@ -235,7 +223,7 @@ export const journey = [
   {
     phase: 'Phase 06',
     title: 'Freelance & Beyond',
-    description: 'Continuing to build for businesses and teams — responsive, fast and thoughtfully crafted web experiences.',
+    description: 'Continuing to build for businesses and teams â responsive, fast and thoughtfully crafted web experiences.',
   },
 ]
 
