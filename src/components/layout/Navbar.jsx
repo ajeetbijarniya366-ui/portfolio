@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+﻿import { useEffect, useState } from 'react'
 import { AnimatePresence, motion, useScroll, useSpring } from 'framer-motion'
 import { ArrowUpRight, Menu, X } from 'lucide-react'
 import { navLinks } from '../../data/portfolio'
@@ -45,7 +45,8 @@ export default function Navbar() {
 
   const go = (href) => {
     setOpen(false)
-    scrollToId(href.replace('#', ''))
+    document.body.style.overflow = ''
+    requestAnimationFrame(() => scrollToId(href.replace('#', '')))
   }
 
   return (
@@ -64,7 +65,7 @@ export default function Navbar() {
           type="button"
           onClick={() => go('#home')}
           className="group flex items-center gap-3"
-          aria-label="Ajeet Bijarniya — back to top"
+          aria-label="Ajeet Bijarniya â€” back to top"
         >
           <span className="relative flex h-10 w-10 items-center justify-center rounded-xl border border-lime/30 bg-lime/[0.06] font-display text-sm font-extrabold tracking-tight text-lime transition-colors group-hover:bg-lime group-hover:text-ink">
             AJ
@@ -164,7 +165,7 @@ export default function Navbar() {
                 onClick={() => go('#contact')}
                 className="mt-3 rounded-full bg-lime px-5 py-3 text-center text-sm font-semibold text-ink"
               >
-                Let&apos;s Talk →
+                Let&apos;s Talk â†’
               </button>
             </div>
           </motion.div>
@@ -173,3 +174,4 @@ export default function Navbar() {
     </header>
   )
 }
+
