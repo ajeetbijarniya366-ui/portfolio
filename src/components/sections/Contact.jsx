@@ -1,4 +1,4 @@
-﻿import { useRef, useState } from 'react'
+import { useRef, useState } from 'react'
 import { motion } from 'framer-motion'
 import { AlertCircle, Check, CodeXml, Briefcase, Mail, MessageCircle, Send } from 'lucide-react'
 import { profile } from '../../data/portfolio'
@@ -106,12 +106,12 @@ export default function Contact() {
       }
     }
 
-    // Open WhatsApp with the prefilled message, then email draft.
+    // Open WhatsApp with the prefilled message to your number, then email draft.
     window.open(whatsapp, '_blank', 'noopener,noreferrer')
     if (mailto) {
       setTimeout(() => {
-        window.location.href = mailto
-      }, 450)
+        window.open(mailto, '_self')
+      }, 600)
     }
 
     setStatus('success')
@@ -139,7 +139,7 @@ export default function Contact() {
           eyebrow="06 / Get In Touch"
           title="Let's build something"
           highlight="remarkable."
-          description="Have a project, an idea, or just want to say hello? Drop a message — I'd love to hear from you."
+          description="Have a project, an idea, or just want to say hello? Drop a message  I'd love to hear from you."
         />
 
         <div className="grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">

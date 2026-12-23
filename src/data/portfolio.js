@@ -21,9 +21,9 @@ export const profile = {
   contactEndpoint: '', // optional: apna form API endpoint (e.g. https://.../api/contact)
   socials: {
     github: 'https://github.com/ajeetbijarniya366-ui',
-    linkedin: '',
-    whatsapp: '',
-    whatsappNumber: '', // e.g. '919876543210' (country code + number, no +)
+    linkedin: 'https://www.linkedin.com/in/ajeet-bijarniya-3438193a6',
+    whatsapp: 'https://wa.me/918875068228',
+    whatsappNumber: '918875068228', // country code + number, no +
     twitter: '',
     instagram: '',
   },
