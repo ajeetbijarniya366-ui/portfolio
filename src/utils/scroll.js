@@ -11,8 +11,8 @@ export function scrollToId(id) {
   document.documentElement.style.overflow = ''
 
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  const header = document.querySelector('header')
-  const offset = (header?.offsetHeight || 72) + 8
+  // Use the collapsed navbar height (menu may still be animating closed).
+  const offset = 80
 
   const scroll = (behavior) => {
     const el = document.getElementById(id)
